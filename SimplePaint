@@ -1,0 +1,77 @@
+from turtle import *
+
+t=Turtle()
+t.color('blue')
+t.pendown()
+t.shape('circle')
+v=0
+step=15
+
+
+def draw(x, y):
+    t.goto(x, y)
+
+def move(x, y):
+    t.penup()
+    t.goto(x, y)
+    t.pendown()
+
+def setred():
+    t.color('red')
+
+def setgreen():
+    t.color('green')
+
+def setblue():
+    t.color('blue')
+
+def setbeige():
+    t.color('beige')
+
+def setup():
+    t.goto(t.xcor(), t.ycor()+step)
+
+def stepdown():
+    t.goto(t.xcor(), t.ycor()-step)
+
+def stepleft():
+    t.goto(t.xcor()-step, t.ycor())
+
+def stepright():
+    t.goto(t.xcor()+step, t.ycor())
+
+def startfill():
+    t.begin_fill()
+
+def endfill():
+    t.end_fill()
+
+
+
+t.ondrag(draw)
+
+scr = t.getscreen()
+
+scr.onscreenclick(move)
+
+scr.onkey(setred, 'r')
+
+scr.onkey(setgreen, 'g')
+
+scr.onkey(setblue, 'b')
+
+scr.onkey(setbeige, 'k')
+
+scr.onkey(setup, 'Up')
+
+scr.onkey(stepdown, 'Down')
+
+scr.onkey(stepleft, 'Left')
+
+scr.onkey(stepright, 'Right')
+
+scr.onkey(startfill, 'q' )
+
+scr.onkey(endfill, 'e')
+
+scr.listen()
